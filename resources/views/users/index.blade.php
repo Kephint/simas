@@ -53,13 +53,20 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         @if($user->profile_photo)
-                                            <img src="{{ Storage::url($user->profile_photo) }}" alt="{{ $user->name }}" class="rounded-circle me-2" style="width:36px;height:36px;object-fit:cover;">
+                                            <img src="{{ asset($user->profile_photo) }}" alt="{{ $user->name }}" class="rounded-circle me-2" style="width:36px;height:36px;object-fit:cover;">
                                         @else
                                             <i class="fas fa-user-circle fa-2x me-2 text-secondary"></i>
                                         @endif
                                         <div>
                                             <div class="fw-semibold">{{ $user->name }}</div>
-                                            <div class="text-muted small">Terakhir login: -</div>
+                                            <div class="text-muted small">
+                                                Terakhir login: 
+                                                @if($user->lastLogin)
+                                                    {{ $user->lastLogin->login_at->diffForHumans() }}
+                                                @else
+                                                    Belum pernah login
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                 </td>

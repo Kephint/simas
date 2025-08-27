@@ -66,7 +66,7 @@
                         @error('profile_photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         @if($user->profile_photo)
                             <div class="mt-2">
-                                <img src="{{ Storage::url($user->profile_photo) }}" alt="{{ $user->name }}" class="rounded" style="height:80px;object-fit:cover;">
+                                <img src="{{ asset($user->profile_photo) }}" alt="{{ $user->name }}" class="rounded" style="height:80px;object-fit:cover;">
                             </div>
                         @endif
                     </div>

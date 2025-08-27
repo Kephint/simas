@@ -102,8 +102,3 @@ class GalleryController extends Controller
         return redirect()->route('galleries.index')->with('success', 'Item galeri berhasil dihapus.');
     }
 }
-
-        $gallery->delete();
-        return redirect()->route('galleries.index')->with('success', 'Item galeri berhasil dihapus.');
-    }
-}

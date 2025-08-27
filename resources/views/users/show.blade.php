@@ -26,7 +26,7 @@
             <div class="row g-4">
                 <div class="col-md-3 text-center">
                     @if($user->profile_photo)
-                        <img src="{{ Storage::url($user->profile_photo) }}" class="rounded img-fluid" alt="{{ $user->name }}">
+                        <img src="{{ asset($user->profile_photo) }}" class="rounded img-fluid" alt="{{ $user->name }}" style="max-width: 200px; height: auto;">
                     @else
                         <i class="fas fa-user-circle fa-6x text-secondary"></i>
                     @endif

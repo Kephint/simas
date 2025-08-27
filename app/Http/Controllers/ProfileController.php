@@ -36,10 +36,21 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('profile_photo')) {
-            if (!empty($currentUser->profile_photo) && Storage::exists($currentUser->profile_photo)) {
-                Storage::delete($currentUser->profile_photo);
+            // Delete old photo if exists
+            if ($currentUser->profile_photo) {
+                // Handle both storage/ and public/ paths
+                $oldPath = $currentUser->profile_photo;
+                if (str_starts_with($oldPath, 'storage/')) {
+                    $rel = substr($oldPath, 8);
+                    Storage::disk('public')->delete($rel);
+                } elseif (str_starts_with($oldPath, 'public/')) {
+                    Storage::disk('public')->delete(substr($oldPath, 7));
+                }
             }
-            $data['profile_photo'] = $request->file('profile_photo')->store('public/uploads/users');
+            
+            // Store new photo
+            $path = $request->file('profile_photo')->store('uploads/users', 'public');
+            $data['profile_photo'] = 'storage/' . $path;
         }
 
         User::whereKey($currentUser->id)->update($data);

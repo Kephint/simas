@@ -346,4 +346,50 @@
         });
     });
 </script>
+
+<!-- Welcome Modal -->
+@if(session('welcome_message'))
+<div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary-color); color: white; border-bottom: none;">
+                <h5 class="modal-title" id="welcomeModalLabel">
+                    <i class="fas fa-hand-wave me-2"></i>{{ session('welcome_message')['title'] }}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="mb-3">
+                    <i class="fas fa-user-circle fa-4x mb-3" style="color: var(--primary-color);"></i>
+                </div>
+                <h6 class="mb-3">{{ session('welcome_message')['message'] }}</h6>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <div class="text-muted small">Waktu Login</div>
+                            <div class="fw-semibold">{{ session('welcome_message')['time'] }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-muted small">Tanggal</div>
+                        <div class="fw-semibold">{{ session('welcome_message')['date'] }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn" style="background: var(--primary-color); color: white; border: none;" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-2"></i>Baik, Terima Kasih!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const welcomeModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+        welcomeModal.show();
+    });
+</script>
+@endif
 @endsection

@@ -46,12 +46,25 @@
                     <label class="form-label">Foto Profil</label>
                     <input type="file" class="form-control @error('profile_photo') is-invalid @enderror" name="profile_photo" accept="image/*">
                     @error('profile_photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    <small class="form-text text-muted">Format: JPG, JPEG, PNG, WEBP. Maksimal 2MB.</small>
                 </div>
                 <div class="col-md-6 d-flex align-items-end">
                     @if($user->profile_photo)
-                        <img src="{{ Storage::url($user->profile_photo) }}" class="rounded" style="height:80px;object-fit:cover;">
+                        @php
+                            $photoUrl = $user->profile_photo;
+                            if (str_starts_with($photoUrl, 'storage/')) {
+                                $photoUrl = asset($photoUrl);
+                            } elseif (str_starts_with($photoUrl, 'public/')) {
+                                $photoUrl = asset('storage/' . substr($photoUrl, 7));
+                            } else {
+                                $photoUrl = Storage::url($photoUrl);
+                            }
+                        @endphp
+                        <img src="{{ $photoUrl }}" alt="Foto Profil" class="rounded" style="height:80px; width:80px; object-fit:cover; border: 2px solid #dee2e6;">
                     @else
-                        <i class="fas fa-user-circle fa-3x text-secondary"></i>
+                        <div class="d-flex align-items-center justify-content-center rounded" style="height:80px; width:80px; background-color: #f8f9fa; border: 2px solid #dee2e6;">
+                            <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                        </div>
                     @endif
                 </div>
                 <div class="col-12 d-flex justify-content-end">

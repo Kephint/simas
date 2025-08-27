@@ -10,20 +10,15 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    @php(
-        $themePrimary = \App\Models\Setting::get('theme_primary', '#0F5D4E')
-    )
-    @php(
-        $themeAccent = \App\Models\Setting::get('theme_accent', '#F6A6D1')
-    )
-    @php(
-        $navbarLogo = \App\Models\Setting::get('navbar_logo')
-    )
+    @php
+        $themePrimary = \App\Models\Setting::get('theme_primary', '#0F5D4E');
+        $themeAccent = \App\Models\Setting::get('theme_accent', '#F6A6D1');
+        $navbarLogo = \App\Models\Setting::get('navbar_logo');
+    @endphp
     
     <style>
         html, body { height: 100%; overflow: hidden; }
         :root {
-            /* Theme from Settings */
             --primary-color: {{ $themePrimary }};
             --secondary-color: #0B4A3E;
             --success-color: #22c55e;
@@ -53,26 +48,25 @@
             --accent-pink-soft: #FFE2F0;
         }
 
-        /* Root layout: independent scroll areas */
         .layout-root { height: 100vh; overflow: hidden; }
 
         .sidebar {
-            background: linear-gradient(180deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: var(--primary-color);
             color: #fff;
-            width: 260px; /* fixed width to avoid layout shift */
-            min-width: 260px; /* prevent shrink that causes horizontal scroll */
+            width: 260px;
+            min-width: 260px;
             height: 100vh;
             position: sticky;
             top: 0;
             overflow-y: auto;
-            overflow-x: hidden; /* hide horizontal overflow */
-            padding: 0 12px 24px; /* add bottom padding to avoid tight end */
-            box-sizing: border-box; /* include padding in width */
+            overflow-x: hidden;
+            padding: 0 12px 24px;
+            box-sizing: border-box;
             transition: width 200ms ease, min-width 200ms ease, transform 200ms ease, padding 200ms ease;
         }
         .sidebar .position-sticky { padding-bottom: 16px; }
         .sidebar .nav { margin-bottom: 12px; }
-        /* Desktop: fully hide when collapsed */
+        
         @media (min-width: 992px) {
             .sidebar-collapsed .sidebar {
                 width: 0;
@@ -81,6 +75,7 @@
             }
             .sidebar-collapsed .sidebar > * { opacity: 0; pointer-events: none; }
         }
+        
         .sidebar .nav-link {
             color: rgba(255,255,255,0.85);
             border-radius: 8px;
@@ -88,24 +83,19 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            white-space: nowrap; /* single line */
-            overflow: hidden;     /* hide spillover */
-            text-overflow: ellipsis; /* truncate */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             transition: background 150ms ease, color 150ms ease;
         }
         .sidebar .nav-link i { width: 18px; text-align: center; flex: 0 0 18px; color: rgba(255,255,255,0.75); transition: color 150ms ease; }
         .sidebar .nav-link span { overflow: hidden; text-overflow: ellipsis; }
         .sidebar .nav .nav { padding-left: 0; }
-        .sidebar .collapse { /* ensure inner lists don't exceed sidebar */
-            overflow-x: hidden;
-        }
+        .sidebar .collapse { overflow-x: hidden; }
 
-        /* Main content should flex and avoid right gap */
         .main-content { flex: 1 1 auto; min-width: 0; overflow-x: hidden; }
-        /* Add breathing room below the top navbar */
         .main-content nav + * { padding-top: 16px; }
 
-        /* Burger toggle */
         .burger {
             width: 38px;
             height: 30px;
@@ -141,15 +131,14 @@
         .burger.active .burger-lines::before { top: 0; transform: rotate(45deg); }
         .burger.active .burger-lines::after { top: 0; transform: rotate(-45deg); }
 
-        /* Mobile off-canvas behavior */
         @media (max-width: 991.98px) {
             .sidebar {
                 position: fixed;
                 left: 0;
                 top: 0;
-                transform: translateX(-110%); /* ensure fully hidden including padding */
+                transform: translateX(-110%);
                 z-index: 1040;
-                padding: 12px; /* uniform padding on mobile */
+                padding: 12px;
             }
             .sidebar-open .sidebar {
                 transform: translateX(0);
@@ -165,33 +154,19 @@
         }
 
         .navbar {
-            background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: var(--primary-color);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
         }
 
-        [data-bs-theme="dark"] .navbar { background: linear-gradient(90deg, #0f3f37 0%, #0a3f36 100%); }
+        [data-bs-theme="dark"] .navbar { background: var(--primary-color); }
 
-        /* Sidebar nav items: consistent icon width/spacing */
-        .sidebar .nav-link {
-            color: rgba(255,255,255,0.85);
-            border-radius: 8px;
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap; /* single line */
-            overflow: hidden;     /* hide spillover */
-            text-overflow: ellipsis; /* truncate */
-        }
-        .sidebar .nav-link i { width: 18px; text-align: center; flex: 0 0 18px; }
-        .sidebar .nav-link span { overflow: hidden; text-overflow: ellipsis; }
-        .sidebar .nav .nav { padding-left: 0; }
-        .sidebar .collapse { /* ensure inner lists don't exceed sidebar */
-            overflow-x: hidden;
-        }
         .sidebar .nav-link:hover,
-        .sidebar .nav-link.active { color: #fff; background-color: rgba(246, 166, 209, 0.22); outline: 1px solid rgba(246, 166, 209, 0.35); }
+        .sidebar .nav-link.active { 
+            color: #fff; 
+            background-color: rgba(246, 166, 209, 0.22); 
+            outline: 1px solid rgba(246, 166, 209, 0.35); 
+        }
         .sidebar .nav-link:hover i { color: var(--accent-pink) !important; }
         .sidebar .nav-link.active i { color: var(--accent-pink) !important; }
 
@@ -211,14 +186,11 @@
         .btn { transition: all 0.2s ease; }
         .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
 
-        /* Stat card */
         .stat-card { border-radius: 12px; padding: 1rem 1.25rem; }
 
-        /* Footer */
         .app-footer { border-top: 1px solid rgba(0,0,0,0.08); padding: 0.75rem 1rem; color: var(--secondary-color); font-size: 0.875rem; }
         [data-bs-theme="dark"] .app-footer { border-top-color: #243449; color: #a0aec0; }
 
-        /* Dark mode toggle */
         .theme-toggle { position: relative; width: 56px; height: 28px; border-radius: 14px; cursor: pointer; transition: all 0.2s ease; border: 2px solid #6b7280; background: linear-gradient(180deg,#4b5563 0%, #374151 100%); }
         [data-bs-theme="light"] .theme-toggle { border: 2px solid #6b7280; background: linear-gradient(180deg,#4b5563 0%, #374151 100%); }
         [data-bs-theme="dark"] .theme-toggle { border: 2px solid #6b7280; background: linear-gradient(180deg,#4b5563 0%, #374151 100%); }
@@ -232,7 +204,6 @@
 
         .theme-transition { transition: all 0.2s ease; }
 
-        /* Custom scrollbars - unified for light and dark */
         .sidebar::-webkit-scrollbar, .page-content::-webkit-scrollbar { width: 8px; height: 8px; }
         .sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.08); }
         .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.28); border-radius: 4px; }
@@ -263,12 +234,15 @@
                     </h4>
                 </div>
                 
-                @php(
+                @php
                     $isActive = function(array $patterns) {
-                        foreach ($patterns as $p) { if (request()->routeIs($p)) return true; }
+                        foreach ($patterns as $p) { 
+                            if (request()->routeIs($p)) return true; 
+                        }
                         return false;
                     }
-                )
+                @endphp
+                
                 <ul class="nav flex-column">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
@@ -297,19 +271,20 @@
                     </li>
                     @endif
 
-                    <!-- Manajemen Surat -->
-                    @php($msActive = $isActive(['incoming-letters.*','outgoing-letters.*','letter-classifications.*','agendas.*']))
+                    <!-- Kelola Data -->
+                    @php($kdActive = $isActive(['schools.*','teachers.*','students.*','academic-years.*','study-groups.*']))
                     <li class="nav-item">
-                        <a class="nav-link d-flex justify-content-between align-items-center {{ $msActive ? 'active' : '' }}" data-bs-toggle="collapse" href="#menuSurat" role="button" aria-expanded="{{ $msActive ? 'true' : 'false' }}" aria-controls="menuSurat">
-                            <span><i class="fas fa-envelope me-1"></i> Manajemen Surat</span>
-                            <i class="fas {{ $msActive ? 'fa-angle-down' : 'fa-angle-right' }} small"></i>
+                        <a class="nav-link d-flex justify-content-between align-items-center {{ $kdActive ? 'active' : '' }}" data-bs-toggle="collapse" href="#menuData" aria-expanded="{{ $kdActive ? 'true' : 'false' }}" aria-controls="menuData">
+                            <span><i class="fas fa-database me-1"></i> Kelola Data</span>
+                            <i class="fas {{ $kdActive ? 'fa-angle-down' : 'fa-angle-right' }} small"></i>
                         </a>
-                        <div class="collapse {{ $msActive ? 'show' : '' }}" id="menuSurat">
+                        <div class="collapse {{ $kdActive ? 'show' : '' }}" id="menuData">
                             <ul class="nav flex-column ms-3">
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('incoming-letters.*') ? 'active' : '' }}" href="{{ route('incoming-letters.index') }}"><i class="fas fa-envelope-open"></i> Surat Masuk</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('outgoing-letters.*') ? 'active' : '' }}" href="{{ route('outgoing-letters.index') }}"><i class="fas fa-envelope"></i> Surat Keluar</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('letter-classifications.*') ? 'active' : '' }}" href="{{ route('letter-classifications.index') }}"><i class="fas fa-tags"></i> Klasifikasi</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('agendas.*') ? 'active' : '' }}" href="{{ route('agendas.index') }}"><i class="fas fa-book"></i> Buku Agenda</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('schools.*') ? 'active' : '' }}" href="{{ route('schools.index') }}"><i class="fas fa-building"></i> Sekolah</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('teachers.*') ? 'active' : '' }}" href="{{ route('teachers.index') }}"><i class="fas fa-graduation-cap"></i> GTK</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('academic-years.*') ? 'active' : '' }}" href="{{ route('academic-years.index') }}"><i class="fas fa-calendar-alt"></i> Tahun Pelajaran</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('study-groups.*') ? 'active' : '' }}" href="{{ route('study-groups.index') }}"><i class="fas fa-users"></i> Rombongan Belajar</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i class="fas fa-user-graduate"></i> Peserta Didik</a></li>
                             </ul>
                         </div>
                     </li>
@@ -329,6 +304,23 @@
                         </div>
                     </li>
 
+                    <!-- Manajemen Surat -->
+                    @php($msActive = $isActive(['incoming-letters.*','outgoing-letters.*','letter-classifications.*','agendas.*']))
+                    <li class="nav-item">
+                        <a class="nav-link d-flex justify-content-between align-items-center {{ $msActive ? 'active' : '' }}" data-bs-toggle="collapse" href="#menuSurat" role="button" aria-expanded="{{ $msActive ? 'true' : 'false' }}" aria-controls="menuSurat">
+                            <span><i class="fas fa-envelope me-1"></i> Manajemen Surat</span>
+                            <i class="fas {{ $msActive ? 'fa-angle-down' : 'fa-angle-right' }} small"></i>
+                        </a>
+                        <div class="collapse {{ $msActive ? 'show' : '' }}" id="menuSurat">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('incoming-letters.*') ? 'active' : '' }}" href="{{ route('incoming-letters.index') }}"><i class="fas fa-envelope-open"></i> Surat Masuk</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('outgoing-letters.*') ? 'active' : '' }}" href="{{ route('outgoing-letters.index') }}"><i class="fas fa-envelope"></i> Surat Keluar</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('letter-classifications.*') ? 'active' : '' }}" href="{{ route('letter-classifications.index') }}"><i class="fas fa-tags"></i> Klasifikasi</a></li>
+                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('agendas.*') ? 'active' : '' }}" href="{{ route('agendas.index') }}"><i class="fas fa-book"></i> Buku Agenda</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
                     <!-- Manajemen Keuangan -->
                     @php($mkActive = $isActive(['payments.*','student-savings.*','school-finances.*']))
                     <li class="nav-item">
@@ -344,26 +336,6 @@
                             </ul>
                         </div>
                     </li>
-
-                    <!-- Kelola Data -->
-                    @php($kdActive = $isActive(['schools.*','teachers.*','students.*','academic-years.*','study-groups.*']))
-                    <li class="nav-item">
-                        <a class="nav-link d-flex justify-content-between align-items-center {{ $kdActive ? 'active' : '' }}" data-bs-toggle="collapse" href="#menuData" aria-expanded="{{ $kdActive ? 'true' : 'false' }}" aria-controls="menuData">
-                            <span><i class="fas fa-database me-1"></i> Kelola Data</span>
-                            <i class="fas {{ $kdActive ? 'fa-angle-down' : 'fa-angle-right' }} small"></i>
-                        </a>
-                        <div class="collapse {{ $kdActive ? 'show' : '' }}" id="menuData">
-                            <ul class="nav flex-column ms-3">
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('schools.*') ? 'active' : '' }}" href="{{ route('schools.index') }}"><i class="fas fa-building"></i> Sekolah</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('teachers.*') ? 'active' : '' }}" href="{{ route('teachers.index') }}"><i class="fas fa-graduation-cap"></i> GTK</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('academic-years.*') ? 'active' : '' }}" href="{{ route('academic-years.index') }}"><i class="fas fa-calendar-alt"></i> Tahun Pelajaran</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('study-groups.*') ? 'active' : '' }}" href="{{ route('study-groups.index') }}"><i class="fas fa-users"></i> Rombongan Belajar</a></li>
-                                <li class="nav-item"><a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i class="fas fa-user-graduate"></i> Peserta Didik</a></li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <!-- Removed obsolete Pengaturan section -->
                 </ul>
             </div>
         </nav>
@@ -372,7 +344,7 @@
         <!-- Main content -->
         <div class="main-content d-flex flex-column">
             <!-- Top Navbar -->
-            <nav class="navbar navbar-expand px-3" style="height: var(--navbar-h); background: var(--primary-color); color: #fff;">
+            <nav class="navbar navbar-expand px-3" style="height: var(--navbar-h); color: #fff;">
                 <div class="container-fluid px-0">
                     <div class="d-flex align-items-center gap-2">
                         <div id="sidebarBurger" class="burger" title="Toggle Sidebar">
@@ -386,7 +358,8 @@
                             <li class="nav-item me-3">
                                 <div class="d-flex align-items-center">
                                     <span class="text-white me-2 small">
-                                        <i class="fas fa-sun me-1"></i>
+                                        <i class="fas fa-sun me-1 light-icon"></i>
+                                        <i class="fas fa-moon me-1 dark-icon d-none"></i>
                                         <span class="light-text">Light</span>
                                         <span class="dark-text d-none">Dark</span>
                                     </span>
@@ -400,20 +373,21 @@
                             <!-- User dropdown -->
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
-                                    <i class="fas fa-user-circle me-1"></i>
-                                    Profile
+                                    @if(Auth::user()->profile_photo)
+                                        <img src="{{ asset(Auth::user()->profile_photo) }}" alt="Profile" class="rounded-circle me-1" style="width:24px; height:24px; object-fit:cover;">
+                                    @else
+                                        <i class="fas fa-user-circle me-1"></i>
+                                    @endif
+                                    {{ Auth::user()->name }}
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" href="{{ route('profile.show') }}"><i class="fas fa-user me-2"></i>Profile</a></li>
                                     <li><a class="dropdown-item" href="{{ route('settings.index') }}"><i class="fas fa-cog me-2"></i>Settings</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
-                                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                            @csrf
-                                            <button type="submit" class="dropdown-item">
-                                                <i class="fas fa-sign-out-alt me-2"></i>Logout
-                                            </button>
-                                        </form>
+                                        <button type="button" class="dropdown-item" onclick="confirmLogout()">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                        </button>
                                     </li>
                                 </ul>
                             </li>
@@ -489,10 +463,8 @@
 
                 window.addEventListener('resize', function() {
                     if (isMobile()) {
-                        // switch to mobile mode
                         closeMobileSidebar();
                     } else {
-                        // switch to desktop mode, restore collapsed state
                         root.classList.remove('sidebar-open');
                         const collapsed = localStorage.getItem('sidebar-collapsed') === '1';
                         root.classList.toggle('sidebar-collapsed', collapsed);
@@ -550,56 +522,94 @@
             });
             
             function updateThemeDisplay(theme) {
+                const lightIcon = document.querySelector('.light-icon');
+                const darkIcon = document.querySelector('.dark-icon');
+                
                 if (theme === 'dark') {
                     lightText.classList.add('d-none');
                     darkText.classList.remove('d-none');
+                    lightIcon.classList.add('d-none');
+                    darkIcon.classList.remove('d-none');
                 } else {
                     lightText.classList.remove('d-none');
                     darkText.classList.add('d-none');
+                    lightIcon.classList.remove('d-none');
+                    darkIcon.classList.add('d-none');
                 }
             }
         });
     </script>
-</body>
-</html>
 
-                    icon.classList.add('fa-angle-right');
-                });
-            });
-        });
+    <!-- Logout Confirmation Modal -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--primary-color); color: white; border-bottom: none;">
+                    <h5 class="modal-title" id="logoutModalLabel">
+                        <i class="fas fa-sign-out-alt me-2"></i>Konfirmasi Logout
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-question-circle fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    <h5 class="mb-3">Apakah Anda yakin ingin keluar?</h5>
+                    <p class="text-muted mb-0">Anda akan keluar dari sistem dan harus login kembali untuk mengakses fitur.</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Batal
+                    </button>
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn" style="background: var(--primary-color); color: white; border: none;">
+                            <i class="fas fa-sign-out-alt me-2"></i>Ya, Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Script -->
+    <script>
+        function confirmLogout() {
+            const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+            logoutModal.show();
+        }
     </script>
-    
-    <!-- Theme Toggle Script -->
+
+    <!-- Auto-hide Alert Notifications Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const themeToggle = document.getElementById('themeToggle');
-            const html = document.documentElement;
-            const lightText = document.querySelector('.light-text');
-            const darkText = document.querySelector('.dark-text');
+            // Auto-hide success and error alerts after 5 seconds
+            const alerts = document.querySelectorAll('.alert-success, .alert-danger, .alert-warning, .alert-info');
             
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            html.setAttribute('data-bs-theme', currentTheme);
-            updateThemeDisplay(currentTheme);
-            
-            themeToggle.addEventListener('click', function() {
-                const currentTheme = html.getAttribute('data-bs-theme');
-                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-                html.classList.add('theme-transition');
-                html.setAttribute('data-bs-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                updateThemeDisplay(newTheme);
-                setTimeout(() => { html.classList.remove('theme-transition'); }, 250);
+            alerts.forEach(function(alert) {
+                // Add fade-out animation
+                alert.style.transition = 'opacity 0.5s ease-out';
+                
+                // Auto-hide after 5 seconds
+                setTimeout(function() {
+                    alert.style.opacity = '0';
+                    setTimeout(function() {
+                        alert.remove();
+                    }, 500);
+                }, 5000);
+                
+                // Add hover pause functionality
+                alert.addEventListener('mouseenter', function() {
+                    this.style.opacity = '1';
+                });
+                
+                alert.addEventListener('mouseleave', function() {
+                    setTimeout(() => {
+                        this.style.opacity = '0';
+                        setTimeout(() => {
+                            this.remove();
+                        }, 500);
+                    }, 1000);
+                });
             });
-            
-            function updateThemeDisplay(theme) {
-                if (theme === 'dark') {
-                    lightText.classList.add('d-none');
-                    darkText.classList.remove('d-none');
-                } else {
-                    lightText.classList.remove('d-none');
-                    darkText.classList.add('d-none');
-                }
-            }
         });
     </script>
 </body>

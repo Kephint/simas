@@ -30,12 +30,37 @@ class AuthController extends Controller
                 'login_at' => now(),
             ]);
 
+            // Add welcome message
+            $user = Auth::user();
+            $greeting = $this->getGreeting();
+            $request->session()->flash('welcome_message', [
+                'title' => "Selamat datang kembali, {$user->name}! 👋",
+                'message' => "{$greeting} Senang bertemu dengan Anda lagi. Semoga hari Anda menyenangkan!",
+                'time' => now()->format('H:i'),
+                'date' => now()->format('d F Y')
+            ]);
+
             return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors([
             'email' => 'Email atau password salah.',
         ])->onlyInput('email');
+    }
+
+    private function getGreeting()
+    {
+        $hour = now()->hour;
+        
+        if ($hour >= 5 && $hour < 12) {
+            return 'Selamat pagi!';
+        } elseif ($hour >= 12 && $hour < 15) {
+            return 'Selamat siang!';
+        } elseif ($hour >= 15 && $hour < 18) {
+            return 'Selamat sore!';
+        } else {
+            return 'Selamat malam!';
+        }
     }
 
     public function logout(Request $request)

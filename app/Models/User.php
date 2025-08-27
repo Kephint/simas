@@ -88,4 +88,20 @@ class User extends Authenticatable
             default => 'Unknown'
         };
     }
+
+    /**
+     * Get user's login history
+     */
+    public function loginHistory()
+    {
+        return $this->hasMany(LoginHistory::class);
+    }
+
+    /**
+     * Get user's last login
+     */
+    public function getLastLoginAttribute()
+    {
+        return $this->loginHistory()->latest('login_at')->first();
+    }
 }
